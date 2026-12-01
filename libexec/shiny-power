@@ -175,11 +175,11 @@ shiny_off() {
 
   local prefs p
   prefs="$(alfred_prefs_dir)"
-  if install_alfred_evie; then
+  if install_alfred_theme; then
     for p in "${prefs}"/preferences/local/*/appearance/prefs.plist; do
       [[ -f "$p" ]] || continue
-      plutil -replace darkthemeuid  -string "$ALFRED_EVIE_UID" "$p"
-      plutil -replace lightthemeuid -string "$ALFRED_EVIE_UID" "$p"
+      plutil -replace darkthemeuid  -string "$ALFRED_THEME_UID" "$p"
+      plutil -replace lightthemeuid -string "$ALFRED_THEME_UID" "$p"
     done
     # Restarted (not just "set theme"): it caches app icons in the old tint.
     app_running "Alfred 5" && { curtain_say "Restarting Alfred…"; quit_wait "Alfred 5"; open -a "Alfred 5"; }
@@ -203,7 +203,7 @@ shiny_off() {
   helium_switch '{"id":""}' && info "Helium: its default theme."
   curtain_say "Almost done…"
   /usr/bin/python3 "${ROOT}/libexec/wallpaper-all.py" --default || warn "Couldn't reset the wallpaper."
-  info "Alfred (Alfred Evie), Beeper, Cider, wallpaper: back to their defaults."
+  info "Alfred (Dark), Beeper, Cider, wallpaper: back to their defaults."
 
   killall Dock NotificationCenter WindowManager ControlCenter SystemUIServer Finder 2>/dev/null || true
   # Rectangle reads the screen layout once at launch: restart it now the menu

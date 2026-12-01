@@ -77,12 +77,12 @@ alfred_prefs_dir() {
   printf '%s/Alfred.alfredpreferences' "$sync"
 }
 
-ALFRED_EVIE_UID="theme.custom.alfred-evie"
-install_alfred_evie() { # install_alfred_evie — Alfred Evie (Alfred Dark 2's shape, Alfred Dark's colours) into Alfred's themes
+ALFRED_THEME_UID="theme.custom.shiny-dark"
+install_alfred_theme() { # install_alfred_theme — the Dark theme (alfred/Dark.alfredappearance) into Alfred's themes
   local prefs; prefs="$(alfred_prefs_dir)"
   [[ -d "$prefs" ]] || return 1
-  mkdir -p "${prefs}/themes/${ALFRED_EVIE_UID}"
-  cp -f "${SHINY_HOME}/alfred/alfred-evie.json" "${prefs}/themes/${ALFRED_EVIE_UID}/theme.json"
+  mkdir -p "${prefs}/themes/${ALFRED_THEME_UID}"
+  cp -f "${SHINY_HOME}/alfred/Dark.alfredappearance" "${prefs}/themes/${ALFRED_THEME_UID}/theme.json"
 }
 
 # ── curtain ──────────────────────────────────────────────────────────────────
